@@ -42,7 +42,6 @@ Java_app_commandcenter_ai_LlamaBridge_nativeLoad(JNIEnv *env, jobject, jstring j
     if (!g_backend) { llama_backend_init(); g_backend = true; }
     const char *path = env->GetStringUTFChars(jpath, nullptr);
     llama_model_params mp = llama_model_default_params();
-    mp.use_mmap = true;
     llama_model *model = llama_model_load_from_file(path, mp);
     env->ReleaseStringUTFChars(jpath, path);
     if (!model) { LOGE("model load failed"); return 0; }
